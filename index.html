@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color from Image</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Color from Image</h1>
+      <p class="subtitle">Extract the dominant colours from any photo or design.</p>
+    </header>
+
+    <div id="drop-zone" class="drop-zone" role="button" tabindex="0"
+         aria-label="Upload image">
+      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+      </svg>
+      <p>Drop an image here or <span class="link">click to browse</span></p>
+      <p class="hint">PNG, JPG, WebP, GIF · Max 20 MB</p>
+      <p id="error-banner" class="error-banner" hidden></p>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <section id="result" hidden>
+      <div id="image-preview-wrap" class="image-preview-wrap">
+        <img id="image-preview" alt="Uploaded image">
+      </div>
+
+      <div id="palette" class="palette" role="list" aria-label="Colour palette"></div>
+
+      <div class="export-row">
+        <button id="copy-css" class="export-btn" type="button">Copy CSS Variables</button>
+        <button id="copy-json" class="export-btn" type="button">Copy JSON</button>
+        <button id="export-png" class="export-btn" type="button">Export Palette PNG</button>
+        <button id="reset-btn" class="reset-btn" type="button">↩ New Image</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

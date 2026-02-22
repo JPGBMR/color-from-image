@@ -1,0 +1,281 @@
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --bg:       #F8F7F4;
+  --surface:  #FFFFFF;
+  --border:   #E2E0DB;
+  --text:     #1A1A1A;
+  --muted:    #6B6860;
+  --accent:   #2563EB;
+  --radius:   12px;
+  --shadow:   0 2px 16px rgba(0,0,0,0.08);
+  --font:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:      #0F0F0F;
+    --surface: #1A1A1A;
+    --border:  #2A2A2A;
+    --text:    #F0F0F0;
+    --muted:   #888888;
+  }
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem;
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+header {
+  text-align: center;
+  padding-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* ─── Drop zone ──────────────────────────────────────────── */
+.drop-zone {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  transform: scale(1.005);
+}
+
+@media (min-width: 480px) {
+  .drop-zone { min-height: 260px; }
+}
+
+.upload-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.drop-zone p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.error-banner {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+/* ─── Result section ─────────────────────────────────────── */
+#result {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.image-preview-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+#image-preview {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+/* ─── Palette grid ───────────────────────────────────────── */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .palette {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.swatch-color {
+  background: var(--c);
+  height: 70px;
+}
+
+@media (min-width: 480px) {
+  .swatch-color { height: 100px; }
+}
+
+.swatch-info {
+  padding: 0.3rem 0.4rem 0.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.swatch-hex {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.swatch-rgb {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.55rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.swatch-copy {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 0.3rem;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.swatch-copy:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.swatch-copy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Export row ─────────────────────────────────────────── */
+.export-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.export-btn {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.export-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  padding: 0.55rem 1rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+.reset-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+@media (min-width: 480px) {
+  .export-row { flex-wrap: nowrap; }
+}
